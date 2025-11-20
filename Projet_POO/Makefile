@@ -1,5 +1,5 @@
-# Example de makefile pour compiler le squelette de code distribué
-# Vous pouvez compléter ce makefile, mais étant donnée la taille du projet, 
+# Exemple de Makefile pour compiler le squelette de code distribué
+# Vous pouvez compléter ce Makefile, mais étant donnée la taille du projet, 
 # il est FORTEMENT recommandé d'utiliser un IDE!
 
 # Organisation:
@@ -10,7 +10,7 @@
 #  2) Les bytecodes (*.class) sont générés dans le répertoire bin
 #     La hiérarchie des sources (par package) est conservée.
 #
-#  3) Une librairie gui.jar est distribuée pour l'interface grapique. 
+#  3) Une librairie gui.jar est distribuée pour l'interface graphique. 
 #     Elle se trouve dans le sous-répertoire lib.
 #
 # Compilation:
@@ -19,14 +19,28 @@
 #   -sourcepath : répertoire dans lequel sont cherchés les .java
 #   -classpath : répertoire dans lequel sont cherchées les classes compilées (.class et .jar)
 
-all: runTestInvader 
+SRC_DIR = src
+BIN_DIR = bin
+LIB_DIR = lib
+GUI_JAR = $(LIB_DIR)/gui.jar
+
+
+all: runTestInvader
 
 compileTestInvader:
-	javac -d bin -classpath lib/gui.jar src/TestInvader.java
+	javac -d $(BIN_DIR) -classpath $(GUI_JAR) $(SRC_DIR)/TestInvader.java
 
 runTestInvader: compileTestInvader
-	java -classpath bin:lib/gui.jar TestInvader
+	java -classpath $(BIN_DIR):$(GUI_JAR) TestInvader
+
+#Immigration
+
+compileImmigration:
+	javac -d $(BIN_DIR) -classpath $(GUI_JAR) $(SRC_DIR)/Immigration/*.java
+
+runImmigration: compileImmigration
+	java -classpath $(BIN_DIR):$(GUI_JAR) Immigration.TestImmigrationSimulator
+
 
 clean:
-	rm -rf bin/
-
+	rm -rf $(BIN_DIR)/*
