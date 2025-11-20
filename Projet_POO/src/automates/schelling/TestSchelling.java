@@ -1,4 +1,4 @@
-package schelling;
+package automates.schelling;
 
 import gui.GUISimulator;
 import simulateur.AutomateSimulator;
