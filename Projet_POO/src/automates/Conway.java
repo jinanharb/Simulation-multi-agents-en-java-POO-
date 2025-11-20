@@ -58,4 +58,16 @@ public class Conway extends AutomateAbstrait{
             return Color.BLACK;
         }
     }
+    @Override
+    public String toString(){
+        String ch="";
+        for (int i=0; i<n; i++){
+            for (int j=0; j<m; j++){
+                ch += grid [i][j] + " ";
+            }
+            ch += "\n"; 
+        }
+        return ch;
+    }
+
 }
