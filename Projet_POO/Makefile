@@ -33,6 +33,13 @@ compileTestInvader:
 runTestInvader: compileTestInvader
 	java -classpath $(BIN_DIR):$(GUI_JAR) TestInvader
 
+#Conway
+
+compileConway:
+	javac -d bin -classpath lib/gui.jar $(find src -name "*.java")
+runConway: compileConway
+	java -classpath "bin:lib/gui.jar" simulateur.TestConwaySimulator
+
 #Immigration
 
 compileImmigration:
