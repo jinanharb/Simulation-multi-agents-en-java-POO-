@@ -56,7 +56,7 @@ runSchellingTest: compile
 
 
 runImmigrationTest: compile
-	$(JAVA) -cp $(CP) automates.TestImmigration
+	$(JAVA) -cp $(CP) org.junit.runner.JUnitCore automates.TestImmigration
 
 clean:
 	rm -rf $(BIN_DIR)
