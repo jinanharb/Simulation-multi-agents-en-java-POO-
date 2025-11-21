@@ -47,6 +47,10 @@ runSchelling: compile
 
 # Tests 
 
+runConwayTest: compile
+	$(JAVA) -cp $(CP) automates.TestConway
+
+
 runSchellingTest: compile
 	$(JAVA) -cp $(CP) automates.schelling.TestSchelling
 
