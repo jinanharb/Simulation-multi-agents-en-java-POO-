@@ -13,16 +13,16 @@ public class BallsSimulator implements Simulable
     public BallsSimulator(GUISimulator gui) 
     {
         this.gui = gui;
-        this.width = 500;  // same as GUI window size
+        this.width = 500;  
         this.height = 500;
         this.balls = new Balls();
-        drawBalls(); // draw initial state
+        drawBalls(); 
     }
 
-    // Draw all balls in the GUI
+    
     private void drawBalls() 
     {
-        gui.reset(); // clear window
+        gui.reset(); 
         for (Point p : balls.getBalls()) 
         {
             gui.addGraphicalElement(
@@ -34,7 +34,6 @@ public class BallsSimulator implements Simulable
     @Override
     public void next() 
     {
-        // Move balls and redraw
         balls.moveWithBounce(width, height);
         System.out.println(balls);
         drawBalls();
@@ -43,7 +42,6 @@ public class BallsSimulator implements Simulable
     @Override
     public void restart() 
     {
-        // Reset to initial positions and redraw
         balls.reInit();
         System.out.println(balls);
         drawBalls();
