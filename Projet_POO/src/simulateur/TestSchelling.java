@@ -1,7 +1,8 @@
-package automates.schelling;
+package simulateur;
 
 import gui.GUISimulator;
 import simulateur.AutomateSimulator;
+import automates.schelling.SchellingAutomateAdapteur;
 import java.awt.Color;
 
 public class TestSchelling {
