@@ -1,32 +1,56 @@
-# TPL 2A POO
+# Projet POO — Documentation
 
-Les ressources distribuées contiennent:
+Ce README décrit l’organisation complète du projet **POO (Programmation Orientée Objet)** contenu dans le dossier `poo_tpl`.  
+Il explique la structure, le rôle de chaque dossier, les dépendances, ainsi que les commandes pour compiler et exécuter l'application.
 
-- une librairie d'affichage graphique d'un simulateur (lib/gui.jar) et sa documentation (doc/index.html)
-- un fichier de démonstration du simulateur (src/TestInvader.java)
+---
 
+##  Structure générale
 
-## Compilation & exécution
-### Avec un makefile?
-Un fichier Makefile est distribué pour facilement compiler et exécuter le fichier TestInvader.java
+Le projet utilise une architecture Java organisée autour de trois grands axes :
 
-Mais vu la taille de ce projet, il est ***très fortement recommandé d'utiliser un IDE*** pour compiler, exécuter et déboguer votre code!
+- **Automates** → logique métier (Conway, Immigration, Schelling…)
+- **Simulateurs** → exécution et affichage via `GUISimulator`
+- **Bibliothèques** → fichiers `.jar` nécessaires (GUI, JUnit)
 
-### IDE Idea Intellij
-- créer un nouveau projet:
-    - menu *File/New Project*
-    - si le répertoire distribué est dans "~/Ensimag/2A/POO/TPL_2A_POO", alors paramétrer les champs *Name* avec "TPL_2A_POO" et *Location* avec "~/Ensimag/2A/POO/"
-    - configurer l'utilisation de la librairie
-    - menu *File/Project Structure* puis *Projet setting/Modules*
-    - clicker sur(*Add* puis "JARs & Directories" et sélectionner ~/Ensimag/2A/POO/TPL_2A_POO/lib
-    - vous pouvez bien sûr utiliser git via l'interface d'idea Intellij
+---
 
-### IDE VS Code
-- dans "~/Ensimag/2A/POO/TPL_2A_POO", lancer *code ."
-- si vous avez installé les bonnes extensions java (exécution, debogage...) il est possible que tout fonctionne sans rien faire de spécial.
-- s'il ne trouve pas la librairie, vous devez alors créer un vrai "projet" et configurer l'import du .jar.
-- pas vraiment d'aide pour ça, vous trouverez
-- vous pouvez bien sûr utiliser git via l'interface de VS code
+##  Description des principaux dossiers
 
-### FAQ (étudiants ou non)
-- Q1) Pour le jeu de la vie, il est indiqué que la grille est circulaire. En revanche, aucune indication n'est donnée pour le jeu de l'immigration ni pour le jeu de Schelling. Faut-il également adopter une grille circulaire ? R1) Oui. Pour le calcul des voisinages, toutes les grilles sont considérées comme circulaires. 
+### **1. `src/` — Code source Java**
+
+Répertoire principal contenant tout le code Java du projet.
+
+#### Sous-dossier `automates/`
+
+Contient les différentes implémentations d'automates :
+
+- **`Automate.java`** — Interface commune
+- **`AutomateAbstrait.java`** — Classe abstraite gérant :
+  - la copie de grille  
+  - le redémarrage (`restart`)  
+  - l’accès aux états  
+- **`Conway.java`** — Jeu de la vie classique  
+- **`Immigration.java`** — Automate multi-états avec règles spécifiques  
+- **`Schelling.java`** — Modèle de ségrégation  
+
+Des sous-dossiers peuvent contenir les tests liés à chaque automate.
+
+---
+
+### **2. `lib/` — Bibliothèques externes**
+
+Ce dossier contient tous les `.jar` nécessaires à la compilation et à l’exécution du projet :
+
+- **`gui.jar`** → fourni par l’enseignant, gère l’affichage graphique  
+- **`junit-4.13.2.jar`** → framework de tests unitaires  
+- **`hamcrest-core-1.3.jar`** → dépendance de JUnit  
+
+---
+
+### **3. `bin/` — Fichiers compilés**
+
+Tous les `.class` sont générés automatiquement ici après compilation via :
+
+```bash
+make
