@@ -47,11 +47,11 @@ runSchelling: compile
 
 # Modèle de Boids
 runBoids: compile
-	exec $(JAVA) -cp $(CP) Boids.TestBoidsSimulator
+	$(JAVA) -cp $(CP) Boids.TestBoidsSimulator
 
 # Modèle de Balls
 runBalls: compile
-	exec $(JAVA) -cp $(CP) Balls.TestBallsSimulator
+	$(JAVA) -cp $(CP) TestBallsSimulator
 
 
 # Tests 
