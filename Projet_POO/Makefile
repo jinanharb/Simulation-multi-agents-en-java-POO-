@@ -45,6 +45,15 @@ runImmigration: compile
 runSchelling: compile
 	$(JAVA) -cp $(CP) simulateur.TestSchelling
 
+# Modèle de Boids
+runBoids: compile
+	exec $(JAVA) -cp $(CP) Boids.TestBoidsSimulator
+
+# Modèle de Balls
+runBoids: compile
+	exec $(JAVA) -cp $(CP) Balls.TestBallsSimulator
+
+
 # Tests 
 
 runConwayTest: compile
