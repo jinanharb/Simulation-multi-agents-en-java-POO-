@@ -50,7 +50,7 @@ runBoids: compile
 	exec $(JAVA) -cp $(CP) Boids.TestBoidsSimulator
 
 # Modèle de Balls
-runBoids: compile
+runBalls: compile
 	exec $(JAVA) -cp $(CP) Balls.TestBallsSimulator
 
 
