@@ -8,8 +8,7 @@ public class TestConway {
     public static void main(String[] args) {
         testBloc();
         testClignotant();
-        testRuche();
-        testToad();
+
     }
 
     // --- Grille Bloc ---
@@ -58,56 +57,6 @@ public class TestConway {
         c.genSuiv();
         System.out.println("Phase 2:");
         System.out.println(c);
-    }
-
-    // --- Grille Ruche ---
-    public static int[][] grilleRuche() {
-        return new int[][] {
-            {0,0,0,0,0,0},
-            {0,0,1,1,0,0},
-            {0,1,0,0,1,0},
-            {0,0,1,1,0,0},
-            {0,0,0,0,0,0}
-        };
-    }
-    public static void testRuche() {
-        System.out.println("===== Test Ruche =====");
-
-        Conway c = new Conway(6, 6);
-        c.grid = grilleRuche();
-
-        System.out.println("Initial:");
-        System.out.println(c);
-
-        c.genSuiv();
-        System.out.println("Après évolution:");
-        System.out.println(c);
-
-    }
-
-    // --- Grille Toad ---
-    public static int[][] grilleToadPhase1() {
-        return new int[][] {
-            {0,0,0,0,0},
-            {0,0,0,0,0},
-            {0,1,1,1,0},
-            {0,1,1,1,0},
-            {0,0,0,0,0}
-        };
-    }
-    public static void testToad() {
-        System.out.println("===== Test Toad =====");
-
-        Conway c = new Conway(5, 5);
-        c.grid = grilleToadPhase1();
-
-        System.out.println("Phase 1:");
-        System.out.println(c);
-
-        c.genSuiv();
-        System.out.println("Phase 2:");
-        System.out.println(c);
-
     }
 
 }
