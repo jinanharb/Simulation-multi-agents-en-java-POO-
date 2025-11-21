@@ -50,11 +50,6 @@ runSchelling: compile
 runConwayTest: compile
 	$(JAVA) -cp $(CP) automates.TestConway
 
-
-runSchellingTest: compile
-	$(JAVA) -cp $(CP) automates.schelling.TestSchelling
-
-
 runImmigrationTest: compile
 	$(JAVA) -cp $(CP) org.junit.runner.JUnitCore automates.TestImmigration
 
