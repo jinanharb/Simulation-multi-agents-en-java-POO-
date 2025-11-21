@@ -43,7 +43,7 @@ runImmigration: compile
 
 # Modèle de Schelling
 runSchelling: compile
-	$(JAVA) -cp $(CP) simulateur.TestSchellingSimulator
+	$(JAVA) -cp $(CP) simulateur.TestSchelling
 
 # Tests 
 
